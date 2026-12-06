@@ -1,0 +1,27 @@
+{
+  "description": "Thermal shop receipts with consistent totals and the SROIE key fields (company, date, address, total).",
+  "generator": "receipt",
+  "tasks": ["ocr_with_boxes"],
+  "coord_bin_size": 10,
+  "max_length": 1350,
+  "image_format": "jpg",
+  "options": {
+    "fonts": "fonts/receipt",
+    "width": [460, 720],
+    "font_size": [17, 25],
+    "items": [1, 10],
+    "tax_rate": 0.06,
+    "currency": "RM",
+    "effects": {
+      "streaks": {"p": 0.4, "count": [1, 4], "strength": [0.2, 0.6]},
+      "ink": {"p": 0.6, "fade": [0.05, 0.45]},
+      "paper": {"p": 0.6, "strength": [0.02, 0.08]},
+      "backdrop": {"p": 0.4, "margin": [0.02, 0.12]},
+      "rotate": {"p": 0.5, "degrees": 3},
+      "shadow": {"p": 0.3, "strength": [0.1, 0.35]},
+      "blur": {"p": 0.6, "radius": [0.3, 1.1]},
+      "noise": {"p": 0.5, "sigma": [2.0, 8.0]},
+      "jpeg": {"p": 0.7, "quality": [40, 90]}
+    }
+  }
+}

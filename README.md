@@ -14,6 +14,7 @@
   <a href="#quickstart">Quickstart</a> ·
   <a href="#one-model-four-prompts">Tasks</a> ·
   <a href="#fine-tune-on-your-documents">Fine-tuning</a> ·
+  <a href="#generate-synthetic-training-data">Synthetic data</a> ·
   <a href="docs/examples.md">Examples</a> ·
   <a href="#citation">Citation</a>
 </p>
@@ -23,8 +24,8 @@ A CNN encoder and a four-layer mBART decoder provide a prompt-based interface fo
 localizing and searching document content. The generic checkpoint supports all four tasks below;
 specialized checkpoints target particular datasets and tasks.
 
-This repository includes inference, released model configurations, fine-tuning code and two
-complete training notebooks. The paper was accepted for publication in **IJDAR**.
+This repository includes inference, released model configurations, fine-tuning code, two
+complete training notebooks and the synthetic data generators. The paper was accepted for publication in **IJDAR**.
 
 ## See the output
 
@@ -184,12 +185,38 @@ The best model is exported with its exact tokenizer and inference config.
 
 </details>
 
+## Generate synthetic training data
+
+Real annotated documents are scarce; synthetic pages are not. `synthesize.py` writes pages that
+imitate **IAM**, **RIMES** and **SROIE**, with exact line and word boxes, directly in the training
+format above. One page can supervise **all four prompts**.
+
+<img src="assets/readme/synthetic-demo.gif" alt="Generated pages: an IAM-style handwritten paragraph, a RIMES-style French letter, a SROIE-style receipt and a SynthDoG page are degraded, then their line boxes appear one after another." width="100%">
+
+```bash
+python tools/download_fonts.py
+python synthesize.py sroie --count 2000 --workers 8 --valid-fraction 0.02
+python train_pilot.py --config configs/train_synthetic.json
+```
+
+| Preset | Pages | Highlights |
+| --- | --- | --- |
+| `iam` | Handwritten English paragraphs | Writer-specific slant and jitter, hyphenation, ink-tight boxes |
+| `rimes` | Handwritten French letters | Sender, recipient, date, subject, body and closing blocks |
+| `sroie` | Thermal shop receipts | Consistent totals and tax, key fields, fading and camera effects |
+| SynthDoG | Multi-column layouts | [Donut's generator](third_party/synthdog/README.md), extended to export boxes |
+
+Every page is reproducible from its seed, and every degradation keeps the boxes aligned.
+Read the [synthetic data guide](docs/synthetic_data.md) to customize corpora, fonts and effects
+or to add your own generator.
+
 ## Explore further
 
 | Resource | What you will find |
 | --- | --- |
 | [Inference examples](docs/examples.md) | Commands, source images and recorded predictions |
 | [Training guide](docs/training.md) | Data format, new tokens, metrics, checkpoints and recovery |
+| [Synthetic data guide](docs/synthetic_data.md) | Presets, options, the four tasks and custom generators |
 | [Notebook guide](docs/notebooks.md) | FATURA/HierText preparation, splits and evaluation definitions |
 | [Performance guide](docs/performance.md) | Compatibility, CPU options and benchmarking scope |
 | [Contributing](CONTRIBUTING.md) | Development setup and checks |

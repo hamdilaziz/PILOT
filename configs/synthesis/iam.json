@@ -1,0 +1,24 @@
+{
+  "description": "Handwritten English paragraphs cropped below the last line, as on IAM pages.",
+  "generator": "handwriting",
+  "tasks": ["ocr_with_boxes", "find_it"],
+  "coord_bin_size": 10,
+  "max_length": 512,
+  "image_format": "png",
+  "options": {
+    "corpus": "en",
+    "handwriting_fonts": "fonts/handwriting",
+    "printed_fonts": "fonts/print",
+    "handwriting_probability": 0.9,
+    "width": [850, 1250],
+    "lines": [3, 12],
+    "font_size": [30, 46],
+    "effects": {
+      "rotate": {"p": 0.3, "degrees": 1.5},
+      "paper": {"p": 0.7, "strength": [0.02, 0.06]},
+      "ink": {"p": 0.5, "fade": [0.0, 0.3]},
+      "blur": {"p": 0.5, "radius": [0.2, 0.8]},
+      "noise": {"p": 0.5, "sigma": [1.0, 5.0]}
+    }
+  }
+}
