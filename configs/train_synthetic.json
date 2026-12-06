@@ -1,0 +1,17 @@
+{
+  "model_config": "pilot_generic.json",
+  "train_manifest": "../data/synthetic/sroie/train.jsonl",
+  "validation_manifest": "../data/synthetic/sroie/valid.jsonl",
+  "output_dir": "../runs/synthetic_sroie",
+  "extra_tokens": [],
+  "epochs": 3,
+  "learning_rate": 0.00001,
+  "batch_size": 1,
+  "accumulation_steps": 4,
+  "max_length": 1350,
+  "precision": "auto",
+  "gradient_checkpointing": false,
+  "noise_rate": 0.0,
+  "selection_metric": "cer",
+  "seed": 42
+}

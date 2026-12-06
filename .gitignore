@@ -13,3 +13,5 @@ build/
 dist/
 data/
 runs/
+fonts/
+third_party/synthdog/resources/

@@ -1,0 +1,26 @@
+{
+  "description": "Handwritten French letters with sender, recipient, date, subject, opening, body and closing.",
+  "generator": "letter",
+  "tasks": ["ocr_with_boxes"],
+  "coord_bin_size": 10,
+  "max_length": 1100,
+  "image_format": "png",
+  "options": {
+    "corpus": "fr",
+    "handwriting_fonts": "fonts/handwriting",
+    "printed_fonts": "fonts/print",
+    "handwriting_probability": 0.95,
+    "width": [1100, 1400],
+    "font_size": [30, 44],
+    "body_lines": [4, 16],
+    "effects": {
+      "rotate": {"p": 0.3, "degrees": 1.5},
+      "paper": {"p": 0.8, "strength": [0.02, 0.08]},
+      "ink": {"p": 0.5, "fade": [0.0, 0.3]},
+      "shadow": {"p": 0.2, "strength": [0.05, 0.2]},
+      "blur": {"p": 0.5, "radius": [0.2, 0.9]},
+      "noise": {"p": 0.5, "sigma": [1.0, 6.0]},
+      "jpeg": {"p": 0.3, "quality": [55, 90]}
+    }
+  }
+}

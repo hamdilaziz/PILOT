@@ -13,6 +13,9 @@ Match the `.pt` filename in `configs/pilot_generic.json` to your download.
 
 ## 2. Prepare training and validation JSONL files
 
+No annotated data yet? [Generate synthetic pages](synthetic_data.md) in this exact format, then
+fine-tune on real documents.
+
 ```text
 data/
   train.jsonl

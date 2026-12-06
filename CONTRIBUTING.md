@@ -2,7 +2,7 @@
 
 ```bash
 pip install -e ".[dev,notebooks]"
-ruff check pilot tests train_pilot.py run_pilot.py examples
+ruff check pilot tests train_pilot.py run_pilot.py synthesize.py examples tools/download_fonts.py
 pytest -q
 ```
 
