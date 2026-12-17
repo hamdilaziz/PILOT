@@ -7,6 +7,7 @@
 <p align="center">
   <a href="https://arxiv.org/abs/2504.03621"><img alt="Read the PILOT paper on arXiv" src="https://img.shields.io/badge/PAPER-arXiv-78B4FF?style=for-the-badge&amp;labelColor=111F35"></a>
   <a href="https://doi.org/10.5281/zenodo.19681701"><img alt="Download model weights from Zenodo" src="https://img.shields.io/badge/WEIGHTS-Zenodo-5EEAD4?style=for-the-badge&amp;labelColor=111F35"></a>
+  <a href="https://zenodo.org/records/24908610"><img alt="Download the training data subset from Zenodo" src="https://img.shields.io/badge/DATASET-Zenodo-FFC46B?style=for-the-badge&amp;labelColor=111F35"></a>
   <a href="LICENSE"><img alt="Apache 2.0 license" src="https://img.shields.io/badge/LICENSE-Apache--2.0-B4ACFF?style=for-the-badge&amp;labelColor=111F35"></a>
 </p>
 
@@ -15,6 +16,7 @@
   <a href="#one-model-four-prompts">Tasks</a> ·
   <a href="#fine-tune-on-your-documents">Fine-tuning</a> ·
   <a href="#generate-synthetic-training-data">Synthetic data</a> ·
+  <a href="#training-data">Dataset</a> ·
   <a href="docs/examples.md">Examples</a> ·
   <a href="#citation">Citation</a>
 </p>
@@ -25,7 +27,9 @@ localizing and searching document content. The generic checkpoint supports all f
 specialized checkpoints target particular datasets and tasks.
 
 This repository includes inference, released model configurations, fine-tuning code, two
-complete training notebooks and the synthetic data generators. The paper was accepted for publication in **IJDAR**.
+complete training notebooks and the synthetic data generators. A [163k-document subset of the
+training data](#training-data), with annotations, is available on Zenodo.
+The paper was accepted for publication in **IJDAR**.
 
 ## See the output
 
@@ -210,6 +214,29 @@ Every page is reproducible from its seed, and every degradation keeps the boxes 
 Read the [synthetic data guide](docs/synthetic_data.md) to customize corpora, fonts and effects
 or to add your own generator.
 
+## Training data
+
+A subset of the corpus used to train PILOT is available on
+[Zenodo](https://zenodo.org/records/24908610) (`PILOT_OCR_subset_v1.zip`, about 22 GB, CC BY 4.0).
+It contains **163,642 annotated documents** from real and synthetic sources.
+It is not the full ~500k-document training corpus described in the paper.
+
+| Source | Type | Documents |
+| --- | --- | ---: |
+| IDL + PDFA | Real, printed documents | 20,459 |
+| IAM | Real, handwritten English | 1,199 |
+| RIMES | Real, handwritten French | 1,250 |
+| SROIE | Real, receipts | 987 |
+| synth-iam | Synthetic, `iam` preset | 30,000 |
+| synth-rimes | Synthetic, `rimes` preset | 30,000 |
+| synth-sroie | Synthetic, `sroie` preset | 30,000 |
+| SynthDoG-en | Synthetic, English | 31,530 |
+| SynthDoG-fr | Synthetic, French | 18,217 |
+| **Total** | 23,895 real · 139,747 synthetic | **163,642** |
+
+The real documents come from public datasets that have their own licenses and terms of use.
+Check them before you redistribute or use the data commercially.
+
 ## Explore further
 
 | Resource | What you will find |
@@ -238,4 +265,5 @@ If PILOT supports your research, please cite the paper:
 ```
 
 Released weights: [10.5281/zenodo.19681701](https://doi.org/10.5281/zenodo.19681701).
+Training data subset: [zenodo.org/records/24908610](https://zenodo.org/records/24908610).
 Code license: [Apache 2.0](LICENSE).
